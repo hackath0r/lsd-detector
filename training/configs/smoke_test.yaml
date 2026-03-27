@@ -1,0 +1,46 @@
+# Smoke test config - minimal training to verify pipeline works
+base_model: "Qwen/Qwen2.5-0.5B-Instruct"
+max_seq_length: 128
+
+lora:
+  r: 4
+  alpha: 8
+  dropout: 0.05
+  target_modules:
+    - q_proj
+    - v_proj
+  bias: "none"
+
+heads:
+  hidden_dim: 64
+  dropout: 0.1
+  num_languages: 25
+  num_emotions: 7
+
+training:
+  batch_size: 8
+  learning_rate: 2.0e-4
+  head_learning_rate: 5.0e-4
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  num_epochs: 1
+  gradient_accumulation_steps: 1
+  fp16: false
+  bf16: false
+  max_grad_norm: 1.0
+  seed: 42
+  dataloader_num_workers: 0
+
+task_weights:
+  eou: 0.5
+  lid: 0.3
+  emotion: 0.2
+
+eval:
+  eval_steps: 50
+  save_steps: 100
+  logging_steps: 10
+  metric_for_best_model: "eval_loss"
+
+output_dir: "./checkpoints/smoke-test"
+logging_dir: "./logs/smoke-test"

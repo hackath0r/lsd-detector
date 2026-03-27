@@ -1,0 +1,59 @@
+# LSD-Detector Multi-Task LoRA Fine-Tuning Configuration
+
+# Base model
+base_model: "Qwen/Qwen2.5-0.5B-Instruct"
+max_seq_length: 128
+
+# LoRA configuration
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+  bias: "none"
+
+# Classification heads
+heads:
+  hidden_dim: 256
+  dropout: 0.1
+  num_languages: 25
+  num_emotions: 7
+
+# Training hyperparameters
+training:
+  batch_size: 64
+  learning_rate: 2.0e-4
+  head_learning_rate: 5.0e-4
+  weight_decay: 0.01
+  warmup_ratio: 0.06
+  num_epochs: 5
+  gradient_accumulation_steps: 4
+  fp16: true
+  bf16: false
+  max_grad_norm: 1.0
+  seed: 42
+  dataloader_num_workers: 4
+
+# Task sampling weights (for balanced multi-task training)
+task_weights:
+  eou: 0.5
+  lid: 0.3
+  emotion: 0.2
+
+# Evaluation
+eval:
+  eval_steps: 500
+  save_steps: 1000
+  logging_steps: 50
+  metric_for_best_model: "eval_eou_f1"
+
+# Output
+output_dir: "./checkpoints/lsd-detector-indic"
+logging_dir: "./logs"

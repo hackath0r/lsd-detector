@@ -1,0 +1,23 @@
+# ONNX Export Configuration
+
+checkpoint_path: "./checkpoints/lsd-detector-indic/best"
+output_dir: "./export"
+
+# ONNX settings
+onnx:
+  opset_version: 17
+  max_seq_length: 128
+  dynamic_axes: true
+
+# Quantization
+quantize:
+  enabled: true
+  weight_type: "QInt8"
+  per_channel: true
+  reduce_range: true
+
+# Validation
+validate:
+  enabled: true
+  num_samples: 100
+  tolerance: 0.01  # Max absolute difference between PyTorch and ONNX outputs
